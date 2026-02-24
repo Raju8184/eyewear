@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eyewear Clinic Records</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Eyewear Customer Record System</h1>
+    <p>Save power details now, find them even after many years.</p>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <h2>Add / Update Customer</h2>
+      <form id="recordForm">
+        <div class="grid">
+          <label>Customer Name
+            <input type="text" id="name" required />
+          </label>
+          <label>Phone Number
+            <input type="tel" id="phone" required />
+          </label>
+          <label>Age
+            <input type="number" id="age" min="1" max="120" />
+          </label>
+          <label>Exam Date
+            <input type="date" id="examDate" required />
+          </label>
+        </div>
+
+        <h3>Right Eye (OD)</h3>
+        <div class="grid">
+          <label>SPH
+            <input type="number" id="odSph" step="0.25" required />
+          </label>
+          <label>CYL
+            <input type="number" id="odCyl" step="0.25" />
+          </label>
+          <label>AXIS
+            <input type="number" id="odAxis" min="0" max="180" />
+          </label>
+          <label>VA
+            <input type="text" id="odVa" placeholder="6/6, 6/9..." />
+          </label>
+        </div>
+
+        <h3>Left Eye (OS)</h3>
+        <div class="grid">
+          <label>SPH
+            <input type="number" id="osSph" step="0.25" required />
+          </label>
+          <label>CYL
+            <input type="number" id="osCyl" step="0.25" />
+          </label>
+          <label>AXIS
+            <input type="number" id="osAxis" min="0" max="180" />
+          </label>
+          <label>VA
+            <input type="text" id="osVa" placeholder="6/6, 6/9..." />
+          </label>
+        </div>
+
+        <label>Notes
+          <textarea id="notes" rows="3" placeholder="Frame type, lens suggestion, medical note..."></textarea>
+        </label>
+
+        <div class="actions">
+          <button type="submit">Save Record</button>
+          <button type="reset" class="muted">Clear Form</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Search & History</h2>
+      <div class="grid">
+        <label>Search by Name or Phone
+          <input type="search" id="searchInput" placeholder="Type to filter records" />
+        </label>
+        <label>Show records older than (years)
+          <input type="number" id="olderThan" min="0" placeholder="5" />
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Phone</th>
+              <th>Exam Date</th>
+              <th>OD (SPH/CYL/AXIS)</th>
+              <th>OS (SPH/CYL/AXIS)</th>
+              <th>Notes</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="recordTable"></tbody>
+        </table>
+      </div>
+      <p id="emptyState" class="empty">No records yet. Add your first customer.</p>
+    </section>
+  </main>
+
+  <footer>
+    <small>Data is stored in this browser using localStorage. For real production backup, connect this UI to a database.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
